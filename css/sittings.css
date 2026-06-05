@@ -1,0 +1,372 @@
+/* Start global values  */
+:root {
+  --blue-color: #0075ff;
+  --blue-alt-color: #0d69d5;
+  --orange-color: #f59e0b;
+  --green-color: #22c55e;
+  --red-color: #f44336;
+  --grey-color: #888;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*:focus {
+  outline: none;
+}
+body {
+  font-family: "open sans", sans-serif;
+  background-color: #f1f5f9;
+}
+
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: white;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--grey-color);
+  border-radius: 30px;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* End global values  */
+/* Start page  */
+/* Start sidebar  */
+.page .sidebar {
+  width: 250px;
+  box-shadow: 0 0 15px #ddd;
+  transition: 0.3s;
+}
+.sidebar > h3 {
+  margin-bottom: 50px;
+}
+
+@media (min-width: 768px) {
+  .sidebar > h3::before,
+  .sidebar > h3::after {
+    content: "";
+    background-color: black;
+    position: absolute;
+    transform: translateX(-50%);
+    left: 50%;
+  }
+
+  .sidebar > h3::before {
+    width: 80px;
+    height: 2px;
+    bottom: -20px;
+  }
+  .sidebar > h3::after {
+    width: 15px;
+    bottom: -30px;
+    height: 15px;
+    border: 4px solid white;
+    border-radius: 50%;
+    animation: move 3s ease infinite;
+  }
+}
+
+.sidebar > h3:hover::after {
+  animation-play-state: paused;
+}
+
+@keyframes move {
+  30% {
+    left: 0;
+    transform: translateX(0);
+  }
+  60% {
+    left: calc(100% - 23px);
+    transform: translateX(0);
+  }
+  100% {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+.sidebar ul li a {
+  margin-bottom: 5px;
+  transition: 0.3s;
+}
+.sidebar ul li a:hover {
+  background-color: #f6f6f6;
+}
+.sidebar ul li .active {
+  background-color: #f6f6f6;
+}
+
+.sidebar ul a span {
+  margin-left: 10px;
+}
+
+@media (max-width: 767px) {
+  .page .sidebar {
+    width: 63px;
+    padding: 10px;
+  }
+
+  .sidebar > h3 {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+
+  .sidebar ul a span {
+    display: none;
+  }
+}
+/* End sidebar  */
+/* Start Content  */
+
+.content {
+  overflow: hidden;
+}
+
+/* Start Head  */
+/* Start Search  */
+
+.head .search {
+  margin-left: 5px;
+}
+.head .search::before {
+  font-family: "Font Awesome 5 Free";
+  content: "\f002";
+  font-weight: 900;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 10px;
+  color: var(--grey-color);
+}
+
+.search input {
+  border: 1px solid var(--grey-color);
+  padding-left: 30px;
+  font-size: 14px;
+  width: 160px;
+  transition: 0.3s;
+}
+.search input:focus {
+  width: 200px;
+}
+.search input:focus::placeholder {
+  opacity: 0;
+}
+/* End Search  */
+/* Start Icon  */
+
+.head .icons .notification {
+  margin-right: 10px;
+}
+.head .icons .notification:hover {
+  transform-origin: center top;
+  animation: shaking 1s ease infinite;
+}
+
+@keyframes shaking {
+  0%,
+  25% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(0deg);
+  }
+}
+.head .icons .notification::before {
+  content: "";
+  background-color: red;
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  top: -6px;
+  right: 0;
+}
+.head .icons img {
+  width: 32px;
+}
+/* End Icon  */
+/* End Head  */
+/* Start heading  */
+h1 {
+  margin: 20px 20px 40px;
+}
+h1::before,
+h1::after {
+  content: "";
+  height: 3px;
+  position: absolute;
+  left: 0;
+  bottom: -20px;
+}
+h1::before {
+  background-color: white;
+  width: 120px;
+}
+h1::after {
+  background-color: black;
+  width: 30px;
+}
+
+/* End heading */
+/* Start Wrapper  */
+.wrapper {
+  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+}
+
+@media (max-width: 767px) {
+  .wrapper {
+    grid-template-columns: minmax(200px, 1fr);
+  }
+}
+
+.wrapper .box {
+  overflow: hidden;
+  border-radius: 10px;
+  padding: 20px;
+}
+/* Start Control  */
+.toggle-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.toggle-switch {
+  background-color: #ccc;
+  width: 70px;
+  height: 32px;
+  border-radius: 16px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.toggle-switch::before {
+  font-family: var(--fa-style-family-classic);
+  content: "\f00d";
+  font-weight: 900;
+  background-color: white;
+  padding: 4px;
+  color: #aaa;
+  border-radius: 50%;
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 4px;
+  left: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.toggle-checkbox:checked + .toggle-switch {
+  background-color: var(--blue-color);
+}
+
+.toggle-checkbox:checked + .toggle-switch::before {
+  content: "\f00c";
+  color: var(--blue-color);
+  left: 42px;
+}
+
+.close-message {
+  border: 1px solid #eee;
+  min-height: 150px;
+  resize: none;
+}
+/* End Control  */
+
+/* Start General Info  */
+.general-info .email {
+  display: inline-flex;
+  width: calc(100% - 80px);
+  margin-right: 15px;
+}
+
+.general-info :disabled {
+  cursor: no-drop;
+}
+/* End General Info  */
+/* Start social Info  */
+.social-info i {
+  width: 40px;
+  height: 40px;
+  border-right: 1px solid #ccc;
+  transition: 0.3s;
+}
+.social-info input {
+  height: 40px;
+  padding-left: 15px;
+  border-radius: 0 6px 6px 0;
+}
+.social-info > div:focus-within i {
+  color: black;
+}
+/* End  social Info  */
+/* Start Wedgets control  */
+.wedgets-control input {
+  display: inline-block;
+  margin-right: 15px;
+  cursor: pointer;
+}
+.wedgets-control label {
+  cursor: pointer;
+}
+
+/* End Wedgets control  */
+/* Start Backup Manager  */
+.backup-manager .radios {
+  padding: 0 0 15px 15px;
+}
+
+.backup-manager input {
+  display: inline-block;
+  margin: 0 15px 0 0;
+  cursor: pointer;
+}
+.backup-manager label {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.backup-manager .servers input {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+.backup-manager .servers input + label {
+  border: 2px solid #eee;
+}
+.backup-manager .servers input:checked + label {
+  border-color: var(--blue-color);
+  color: var(--blue-color);
+}
+.backup-manager .servers label {
+  height: 80px;
+}
+@media (max-width: 767px) {
+  .backup-manager .servers {
+    flex-direction: column;
+  }
+  .backup-manager .servers label {
+    flex-basis: 80px;
+  }
+}
+/* End Backup Manager  */
+
+/* End Wrapper  */
+/* End Content  */
